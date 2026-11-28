@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login Admin - FinNote</title>
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+
+    <style>
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f4f7f1;
+            padding: 20px;
+        }
+
+        .admin-login-container {
+            width: 100%;
+            max-width: 420px;
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+        }
+
+        .admin-icon {
+            font-size: 45px;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dce5d8;
+            border-radius: 10px;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: #789875;
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 10px;
+            background: #789875;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .login-button:hover {
+            background: #607e5d;
+        }
+
+        #loginMessage {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #789875;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="admin-login-container">
+
+        <div class="admin-icon">👑</div>
+
+        <h2>FinNote Admin</h2>
+
+        <p class="subtitle">
+            Silakan login untuk mengelola pengguna.
+        </p>
+
+        <form id="adminLoginForm">
+
+            <div class="form-group">
+                <label>Email Admin</label>
+                <input
+                    type="email"
+                    id="adminEmail"
+                    placeholder="Masukkan email admin"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input
+                    type="password"
+                    id="adminPassword"
+                    placeholder="Masukkan password"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="login-button" id="loginButton">
+                Login Admin
+            </button>
+
+            <p id="loginMessage"></p>
+
+        </form>
+
+        <a href="../login.html" class="back-link">
+            ← Kembali ke Login User
+        </a>
+
+    </div>
+
+    <script type="module">
+
+        import { auth, db } from "../assets/js/firebase.js";
+
+        import {
+            signInWithEmailAndPassword,
+            signOut
+        } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+
+        import {
+            doc,
+            getDoc
+        } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+
+        const loginForm = document.getElementById("adminLoginForm");
+        const loginMessage = document.getElementById("loginMessage");
+        const loginButton = document.getElementById("loginButton");
+
+
+        loginForm.addEventListener("submit", async function(e) {
+
+            e.preventDefault();
+
+            const email = document.getElementById("adminEmail").value.trim();
+            const password = document.getElementById("adminPassword").value;
+
+            loginButton.disabled = true;
+            loginButton.textContent = "Memeriksa akun...";
+            loginMessage.textContent = "";
+
+
+            try {
+
+                const result = await signInWithEmailAndPassword(
+                    auth,
+                    email,
+                    password
+                );
+
+                const user = result.user;
+
+                const userDoc = await getDoc(
+                    doc(db, "users", user.uid)
+                );
+
+
+                if (!userDoc.exists() || userDoc.data().role !== "admin") {
+
+                    await signOut(auth);
+
+                    loginMessage.style.color = "red";
+                    loginMessage.textContent =
+                        "Akun ini tidak memiliki akses Admin.";
+
+                    loginButton.disabled = false;
+                    loginButton.textContent = "Login Admin";
+
+                    return;
+                }
+
+
+                loginMessage.style.color = "green";
+                loginMessage.textContent = "Login berhasil!";
+
+
+                window.location.href = "dashboard.html";
+
+
+            } catch (error) {
+
+                console.error(error);
+
+                loginMessage.style.color = "red";
+
+                loginMessage.textContent =
+                    "Email atau password salah. Silakan coba lagi.";
+
+                loginButton.disabled = false;
+                loginButton.textContent = "Login Admin";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

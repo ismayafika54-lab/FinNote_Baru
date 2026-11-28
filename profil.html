@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil - FinNote</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <style>
+        .profile-container {
+            max-width: 850px;
+            margin: 30px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        .profile-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .profile-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #dcecff;
+            margin-bottom: 12px;
+        }
+
+        .photo-button {
+            display: inline-block;
+            padding: 9px 18px;
+            background: #eaf3ff;
+            color: #397bc7;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .profile-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            margin-bottom: 7px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            padding: 12px;
+            border: 1px solid #dce5f0;
+            border-radius: 9px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #5b9be8;
+        }
+
+        .save-button {
+            background: #5b9be8;
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 22px;
+            font-weight: bold;
+        }
+
+        .save-button:hover {
+            background: #4385d3;
+        }
+
+        #profileMessage {
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        @media(max-width: 600px) {
+            .profile-form {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="profile-container">
+
+        <div class="profile-header">
+            <h2>Profil Saya</h2>
+            <p>Kelola informasi akun FinNote kamu</p>
+
+            <img
+                src="https://via.placeholder.com/120"
+                id="profilePreview"
+                class="profile-photo"
+                alt="Foto Profil"
+            >
+
+            <br>
+
+            <label for="photoInput" class="photo-button">
+                Pilih Foto Profil
+            </label>
+
+            <input
+                type="file"
+                id="photoInput"
+                accept="image/*"
+                hidden
+            >
+        </div>
+
+        <form id="profileForm">
+
+            <div class="profile-form">
+
+                <div class="form-group full">
+                    <label>Nama Lengkap</label>
+                    <input
+                        type="text"
+                        id="profileName"
+                        placeholder="Masukkan nama lengkap"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="profileEmail" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label>Nomor HP</label>
+                    <input
+                        type="tel"
+                        id="profilePhone"
+                        placeholder="Contoh: 081234567890"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Tanggal Lahir</label>
+                    <input type="date" id="profileBirth">
+                </div>
+
+                <div class="form-group full">
+                    <label>Alamat</label>
+                    <textarea
+                        id="profileAddress"
+                        rows="3"
+                        placeholder="Masukkan alamat lengkap"
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>UID Pengguna</label>
+                    <input type="text" id="profileUID" readonly>
+                </div>
+
+            </div>
+
+            <button type="submit" class="save-button" id="saveProfile">
+                Simpan Perubahan
+            </button>
+
+            <p id="profileMessage"></p>
+
+        </form>
+
+        <br>
+
+        <a href="dashboard.html">← Kembali ke Dashboard</a>
+
+    </div>
+
+    <script type="module" src="assets/js/profil.js"></script>
+
+</body>
+</html>

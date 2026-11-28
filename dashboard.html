@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | FinNote</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <script type="module" src="assets/js/dashboard.js"></script>
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <a href="dashboard.html" class="brand">
+        <span class="brand-icon">💗</span>
+        FinNote
+    </a>
+
+    <nav class="main-nav">
+        <a href="dashboard.html" class="active">Dashboard</a>
+        <a href="statistik.html">Statistik</a>
+        <a href="profil.html">Profil</a>
+        <a href="admin.html" id="adminNav" style="display:none;">Admin</a>
+    </nav>
+
+    <button id="logoutButton" class="button secondary">
+        Logout
+    </button>
+
+</header>
+
+<main class="dashboard-wrap">
+
+    <section class="welcome-card">
+
+        <p class="eyebrow">DASHBOARD</p>
+
+        <h1>
+            Halo, <span id="userName">Pengguna</span>! 👋
+        </h1>
+
+        <p class="muted">
+            Selamat datang di FinNote.
+            Yuk, kelola keuanganmu dengan lebih mudah.
+        </p>
+
+        <p class="account-line">
+            Login sebagai: <strong id="userEmail">-</strong>
+        </p>
+
+    </section>
+
+
+    <!-- RINGKASAN -->
+
+    <section class="summary-grid">
+
+        <article class="summary-card income-card">
+            <span>💰</span>
+            <p>Total Pemasukan</p>
+            <h2 id="totalPemasukan">Rp 0</h2>
+        </article>
+
+        <article class="summary-card expense-card">
+            <span>💸</span>
+            <p>Total Pengeluaran</p>
+            <h2 id="totalPengeluaran">Rp 0</h2>
+        </article>
+
+        <article class="summary-card balance-card">
+            <span>💗</span>
+            <p>Saldo Saat Ini</p>
+            <h2 id="saldoSaatIni">Rp 0</h2>
+        </article>
+
+    </section>
+
+
+    <!-- FORM TRANSAKSI -->
+
+    <section class="transaction-card">
+
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">KELOLA KEUANGAN</p>
+                <h2>Tambah Transaksi</h2>
+            </div>
+            <span class="section-icon">📝</span>
+        </div>
+
+        <form id="transactionForm">
+
+            <input type="hidden" id="editTransactionId">
+
+            <div class="form-grid">
+
+                <div>
+                    <label>Jenis Transaksi</label>
+
+                    <select id="jenisTransaksi" required>
+                        <option value="">Pilih jenis transaksi</option>
+                        <option value="pemasukan">Pemasukan</option>
+                        <option value="pengeluaran">Pengeluaran</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Keterangan</label>
+
+                    <input
+                        type="text"
+                        id="keterangan"
+                        placeholder="Contoh: Gaji, Makan, Belanja"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label>Jumlah</label>
+
+                    <input
+                        type="number"
+                        id="jumlah"
+                        placeholder="Masukkan jumlah uang"
+                        min="1"
+                        step="1"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label>Tanggal</label>
+
+                    <input
+                        type="date"
+                        id="tanggal"
+                        required
+                    >
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+
+                <button
+                    type="submit"
+                    id="submitTransaction"
+                    class="button primary"
+                >
+                    Simpan Transaksi
+                </button>
+
+                <button
+                    type="button"
+                    id="cancelEdit"
+                    class="button secondary"
+                    style="display:none;"
+                >
+                    Batal Edit
+                </button>
+
+            </div>
+
+            <p id="transactionMessage" class="message"></p>
+
+        </form>
+
+    </section>
+
+
+    <!-- RIWAYAT TRANSAKSI -->
+
+    <section class="transaction-card">
+
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">DATA KEUANGAN</p>
+                <h2>Riwayat Transaksi</h2>
+            </div>
+            <span class="section-icon">📋</span>
+        </div>
+
+        <div class="filter-area">
+
+            <input
+                type="text"
+                id="searchTransaction"
+                placeholder="Cari keterangan transaksi..."
+            >
+
+            <select id="filterTransaction">
+                <option value="semua">Semua Transaksi</option>
+                <option value="pemasukan">Pemasukan</option>
+                <option value="pengeluaran">Pengeluaran</option>
+            </select>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="transaction-table">
+
+                <thead>
+                    <tr>
+                        <th>Tanggal</th>
+                        <th>Keterangan</th>
+                        <th>Jenis</th>
+                        <th>Jumlah</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody id="transactionList">
+                    <tr>
+                        <td colspan="5">Memuat transaksi...</td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>

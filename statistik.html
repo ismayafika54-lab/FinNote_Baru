@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Statistik | FinNote</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script type="module" src="assets/js/statistik.js"></script>
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <a href="dashboard.html" class="brand">
+        <span class="brand-icon">💗</span>
+        FinNote
+    </a>
+
+    <nav class="main-nav">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="statistik.html" class="active">Statistik</a>
+        <a href="profil.html">Profil</a>
+        <a href="admin.html" id="adminNav" style="display:none;">Admin</a>
+    </nav>
+
+    <button id="logoutButton" class="button secondary">
+        Logout
+    </button>
+
+</header>
+
+<main class="dashboard-wrap">
+
+    <section class="welcome-card">
+
+        <p class="eyebrow">FINANCIAL REPORT</p>
+
+        <h1>Statistik Keuangan 📊</h1>
+
+        <p class="muted">
+            Pantau perkembangan pemasukan dan pengeluaranmu.
+        </p>
+
+    </section>
+
+    <section class="summary-grid">
+
+        <article class="summary-card income-card">
+            <span>💰</span>
+            <p>Total Pemasukan</p>
+            <h2 id="statPemasukan">Rp 0</h2>
+        </article>
+
+        <article class="summary-card expense-card">
+            <span>💸</span>
+            <p>Total Pengeluaran</p>
+            <h2 id="statPengeluaran">Rp 0</h2>
+        </article>
+
+        <article class="summary-card balance-card">
+            <span>💗</span>
+            <p>Saldo Saat Ini</p>
+            <h2 id="statSaldo">Rp 0</h2>
+        </article>
+
+    </section>
+
+    <section class="transaction-card">
+
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">LAPORAN TAHUNAN</p>
+                <h2>Grafik Keuangan</h2>
+            </div>
+
+            <span class="section-icon">📈</span>
+        </div>
+
+        <p id="chartYear" class="muted"></p>
+
+        <div class="chart-container">
+            <canvas id="financialChart"></canvas>
+        </div>
+
+        <p id="chartMessage" class="message"></p>
+
+    </section>
+
+</main>
+
+</body>
+</html>

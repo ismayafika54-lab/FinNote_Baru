@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin | FinNote</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <script type="module" src="assets/js/admin.js"></script>
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <a href="dashboard.html" class="brand">
+        <span class="brand-icon">💗</span>
+        FinNote Admin
+    </a>
+
+    <nav class="main-nav">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="statistik.html">Statistik</a>
+        <a href="profil.html">Profil</a>
+        <a href="admin.html" class="active">Admin</a>
+    </nav>
+
+    <button id="logoutButton" class="button secondary">
+        Logout
+    </button>
+
+</header>
+
+<main class="dashboard-wrap">
+
+    <section class="welcome-card">
+
+        <p class="eyebrow">ADMINISTRATOR</p>
+
+        <h1>Dashboard Admin 👑</h1>
+
+        <p class="muted">
+            Kelola dan pantau akun pengguna FinNote.
+        </p>
+
+    </section>
+
+    <section class="summary-grid">
+
+        <article class="summary-card">
+            <span>👥</span>
+            <p>Total Pengguna Terdaftar</p>
+            <h2 id="totalUsers">0</h2>
+        </article>
+
+    </section>
+
+    <section class="transaction-card">
+
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">USER MANAGEMENT</p>
+                <h2>Daftar Pengguna</h2>
+            </div>
+
+            <span class="section-icon">👥</span>
+        </div>
+
+        <input
+            type="text"
+            id="adminSearch"
+            placeholder="Cari nama atau email pengguna..."
+        >
+
+        <div class="table-responsive">
+
+            <table class="transaction-table">
+
+                <thead>
+                    <tr>
+                        <th>No.</th>
+                        <th>Nama</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Tanggal Bergabung</th>
+                    </tr>
+                </thead>
+
+                <tbody id="userTableBody">
+
+                    <tr>
+                        <td colspan="5">Memuat pengguna...</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <p id="adminMessage" class="message"></p>
+
+    </section>
+
+</main>
+
+</body>
+</html>
